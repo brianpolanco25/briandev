@@ -1,126 +1,108 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import '@fontsource-variable/anybody/standard.css';
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/shantell-sans';
+import '../styles/portfolio.css';
 
-import Projects from "../components/Projects.astro";
-import ContactForm from "../components/ContactForm.vue";
-import AboutMe from "../components/AboutMe.astro";
-// import MobileMenu from "../components/MobileMenu.astro";
-import LinkedInIcon from "../components/icons/LinkedIn.astro";
-import GitHubIcon from "../components/icons/GitHub.astro";
-import MailIcon from "../components/icons/Mail.astro";
-import SocialPill from "../components/SocialPill.astro";
-import Experience from "../components/Experience.astro";
-
-import SectionContainer from "../components/SectionContainer.astro";
-import CalendarTimeIcon from "../components/icons/CalendarTime.astro";
-import CodeIcon from "../components/icons/Code.astro";
-import UserIcon from "../components/icons/User.astro";
-import DownloadIcon from "../components/icons/Download.astro";
+const mail = 'mailto:brianmpolanco@gmail.com';
+const links = [
+  [mail, 'brianmpolanco@gmail.com'],
+  ['https://github.com/brianpolanco25', 'GitHub'],
+  ['https://www.linkedin.com/in/briannys-mendez-polanco-60061018b/', 'LinkedIn'],
+];
+const projects = [
+  {
+    id: 'wtracking', name: 'WTracking', color: '--cor', turn: '1.2deg', site: '', size: [1240, 775],
+    title: 'Toda la flota en el mapa',
+    text: 'Dónde está cada vehículo, a qué velocidad va, cuánto combustible gasta y por dónde pasó. Lidero el equipo que la construyó desde cero en AGL.',
+    stack: 'Node.js, Nuxt, MySQL, MongoDB y Flutter',
+    alt: 'Mapa de WTracking con la flota sobre Santo Domingo',
+  },
+  {
+    id: 'capisalud', name: 'CapiSalud', color: '--min', turn: '1deg', site: 'capisalud.com', size: [1848, 1155],
+    title: 'Un centro médico entero, sin papeles',
+    text: 'La cita, la consulta, el laboratorio y el cobro en una sola plataforma. Cada persona ve solo lo que le toca. Es de la familia Cabbity.',
+    stack: 'Laravel y Nuxt',
+    alt: 'Panel de CapiSalud con las citas del día',
+  },
+  {
+    id: 'chelito', name: 'Chelito', color: '--pin', turn: '-1deg', site: '', size: [1700, 1007],
+    title: 'Tus gastos, anotados con la voz',
+    text: 'Dices «18 dólares de almuerzo» y queda guardado. También lee las alertas que te manda el banco.',
+    stack: 'Flutter, Go y PostgreSQL',
+    alt: 'Tres pantallas de la app Chelito',
+  },
+];
 ---
 
-<Layout
-  title="Porfolio de briandev - Desarrolador / Programador Fullstack"
-  description="Desarrollador fullstack con +5 años de experiencia en la creación de aplicaciones web y móviles únicas. Desde República Dominicana 🇩🇴."
->
-  <main>
-    <section
-      class="flex flex-col-reverse md:flex-row pt-10 mx-auto md:max-w-7xl sm:max-w-full px-5 mb-10"
-    >
-      <div class="flex-grow my-auto md:w-1/2 justify-center">
-        <h2 class="mb-4 text-4xl font-normal text-white text-left text-pretty">
-          <code>&lt;Hola mundo/&gt;</code>
-          Soy <span class="font-bold">Brian</span>👋
-        </h2>
-        <p class="font-light text-gray-300 sm:text-gray-300 text-left text-2xl">
-          Desarrollador fullstack con <span class="text-[#F2AB41]"
-            >+5 años de experiencia</span
-          > en la creación de aplicaciones web y móviles únicas. Desde República
-          Dominicana 🇩🇴.
-        </p>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brian Polanco, desarrollador de software</title>
+<meta name="description" content="Cofundador de Cabbity y líder de desarrollo en AGL. Hago webs, apps y sistemas desde Santo Domingo." />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="preload" as="image" href="/img/astro.webp" />
+<script is:inline>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="z">
+<header class="w top" id="inicio">
+<div style="display: flex; flex-direction: column"><div style="--c: var(--vio); display: flex"><span class="tab" style="color: #fff; font-weight: 700">Brian Polanco</span></div>
+<div class="hi dk"><p class="big" style="font-size: clamp(40px, 4.3vw, 66px)">Hola,<br>soy Brian</p>
+<p class="bub hand" aria-live="polite">¡Hola! Tócame</p>
+<button type="button" class="bot" aria-label="Saludar al astronauta"></button></div></div>
+<div style="display: flex; flex-direction: column">
+<nav class="nav" aria-label="Principal"><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+<div class="right">
+<div style="grid-column: 1 / -1; padding: 10px 0 14px"><h1 class="big" style="font-size: clamp(37px, 5vw, 76px)"><span class="cl"><span>Hago</span></span> <span class="cl"><span>software</span></span></h1><p style="margin-top: 14px; font-size: 21px">Soy cofundador de Cabbity y lidero el desarrollo de WTracking en AGL. Trabajo desde Santo Domingo.</p></div>
+<a class="t cof" href="#cabbity"><span class="big" style="font-size: clamp(27px, 2.9vw, 44px)">Cofundador<br>de Cabbity</span><img src="/img/cabbity.webp" width="1800" height="1132" alt="Panel de Cabbity en modo claro, con ventas y facturas" /></a>
+<a class="t" href="#experiencia" style="background: var(--min)"><span class="big" style="font-size: clamp(84px, 9.4vw, 148px); line-height: .8; padding-top: 12px"><span id="anios">10</span></span><span><span class="big" style="display: block; font-size: clamp(28px, 2.9vw, 44px)">años</span><span style="display: block; margin-top: 10px">creando software, desde 2016</span></span></a>
+<a class="t" href="#contacto" style="background: var(--cor)"><span class="big" style="font-size: clamp(28px, 2.9vw, 44px)">Cuéntame<br>tu proyecto</span><svg width="58" height="58" viewBox="0 0 58 58" fill="none" stroke="#17161C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 26px; bottom: 26px"><path d="M8 50L48 10M18 9h31v31"></path></svg></a>
+<div class="t dk" style="background: var(--ink); color: #fff"><span style="font-size: 22px; font-weight: 600; line-height: 1.35">Laravel, Nuxt, Flutter, Node y Go</span><span>Lo que más uso</span></div>
+</div></div>
+</header>
 
-        <nav class="text-white flex gap-4 pt-2 flex-wrap mt-3">
-          <SocialPill
-            href="https://www.linkedin.com/in/briannys-mendez-polanco-60061018b/"
-          >
-            <LinkedInIcon class="md:size-6 size-4" />
-            LikedIn
-          </SocialPill>
-          <SocialPill href="https://github.com/brianpolanco25">
-            <GitHubIcon class="md:size-6 size-4" />
-            GitHub
-          </SocialPill>
-          <SocialPill href="mailto:brianmpolanco@gmail.com">
-            <MailIcon class="md:size-6 size-4" />
-            brianmpolanco@gmail.com
-          </SocialPill>
-        </nav>
-      </div>
-      <div class="w-full md:w-1/2">
-        <div class="my-auto">
-          <img
-            src="/brian_avatar.png"
-            alt="Avatar de Brian"
-            class="lg:w-full w-2/3 mx-auto rounded-full"
-          />
-        </div>
-      </div>
-    </section>
+<section id="experiencia" class="w" style="padding-top: clamp(72px, 8vw, 120px)">
+<h2 class="big" style="font-size: clamp(34px, 8vw, 124px); padding-bottom: 40px">Experiencia</h2>
+<article id="cabbity" class="cab"><div class="txt"><p class="lab hand" style="background: #fff; margin: 0">Hoy</p><h3 class="big" style="font-size: clamp(29px, 3.9vw, 62px)">Cofundador<br>de Cabbity</h3><p style="font-size: 20px; max-width: 28em">Fundé con mi socio una empresa de software en Santo Domingo y llevo la tecnología y el desarrollo. Con Cabbity los negocios facturan, controlan el inventario y emiten comprobantes electrónicos de la DGII.</p><p style="font-weight: 600">Laravel y Nuxt</p><p><a class="go" href="https://cabbity.com">Visitar cabbity.com</a></p></div>
+<img src="/img/cabbity.webp" width="1800" height="1132" alt="Panel de Cabbity en modo claro: ventas del mes, ingresos por ventas y facturas recientes" /></article>
+<ol class="jobs">
+<li style="background: var(--vio); color: #fff" class="dk"><p class="hand">Hoy</p><h3 class="big">AGL</h3><p style="font-weight: 600; font-size: 20px">Líder de desarrollo</p><p>Dirijo el equipo que construyó WTracking desde cero.</p></li>
+<li style="background: var(--min)"><p class="hand">2019 a 2021</p><h3 class="big">Inder</h3><p style="font-weight: 600; font-size: 20px">Desarrollador</p><p>Hice con el equipo una plataforma para declarar impuestos.</p></li>
+<li style="background: var(--pin)"><p class="hand">2016 a 2019</p><h3 class="big">Hunter del Caribe</h3><p style="font-weight: 600; font-size: 20px">Coordinador del banco de pruebas</p><p>Programé equipos GPS e hice aplicaciones de escritorio.</p></li>
+</ol>
+</section>
 
-    <SectionContainer id="projects">
-      <div class="flex items-center gap-x-3 pb-5">
-        <CodeIcon class="size-8 text-[#0ea5e9]" />
-        <h2 class="font-semibold text-[#0ea5e9] text-3xl">Proyectos</h2>
-      </div>
-      <Projects />
-    </SectionContainer>
+<section id="proyectos" class="w" style="padding-top: clamp(72px, 8vw, 120px)">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px"><h2 class="big" style="font-size: clamp(42px, 8vw, 124px); padding-bottom: 48px">Proyectos</h2><img class="point" src="/img/astro-senala.webp" width="900" height="1125" alt="El astronauta señala los proyectos, sorprendido" style="display: block; width: 290px; margin: 0 5% -20px 0" /></div>
+{projects.map((p, i) => (
+<article id={p.id} class="fold" style={`--c: var(${p.color}); top: ${16 + i * 54}px`}>
+<span class="tab" style={`margin-left: ${i * 18}%; font-weight: 700`}>{p.name}</span>
+<div class="in" style={`border-top-left-radius: ${i ? 28 : 0}px`}>
+<div class="txt"><h3 class="big" style="font-size: clamp(30px, 3.3vw, 52px)">{p.title}</h3><p style="font-size: 20px; max-width: 30em">{p.text}</p><p style="font-weight: 600">{p.stack}</p>{p.site && <p><a href={`https://${p.site}`} class="link" style="font-weight: 700">Visitar {p.site}</a></p>}</div>
+<div class="tape" style={`transform: rotate(${p.turn})`}><img src={`/img/${p.id}.webp`} alt={p.alt} width={p.size[0]} height={p.size[1]} loading="lazy" /></div>
+</div>
+</article>
+))}
+</section>
 
-    <SectionContainer id="about-me">
-      <div class="flex items-center gap-x-3 pb-5">
-        <UserIcon class="size-8 text-[#0ea5e9]" />
-        <h2 class="font-semibold text-[#0ea5e9] text-3xl">Sobre mí</h2>
-      </div>
-      <AboutMe />
-      <nav class="text-white flex gap-4 pt-2 flex-wrap mt-3">
-        <SocialPill
-          href="https://www.linkedin.com/in/briannys-mendez-polanco-60061018b/"
-        >
-          <DownloadIcon class="md:size-6 size-4" />
-          Descargar CV
-        </SocialPill>
-      </nav>
-    </SectionContainer>
-    <SectionContainer id="experience">
-      <div class="flex items-center gap-x-3 pb-5">
-        <CalendarTimeIcon class="size-8 text-[#0ea5e9]" />
-        <h2 class="font-semibold text-[#0ea5e9] text-3xl">Experiencia</h2>
-      </div>
-      <Experience />
-    </SectionContainer>
+<section id="sobre-mi" class="w" style="padding-top: clamp(72px, 8vw, 120px); padding-bottom: clamp(72px, 8vw, 120px)">
+<div class="me">
+<figure class="tape" style="margin: 0; transform: rotate(-3deg)"><img src="/img/brian.webp" width="800" height="800" alt="Brian Polanco sonriendo, con gafas y polo gris" style="border-bottom-width: 58px" /><figcaption class="hand" style="position: absolute; left: 0; right: 0; bottom: 15px; text-align: center">Yo, sin el casco</figcaption></figure>
+<div style="display: flex; flex-direction: column; gap: 24px"><h2 class="big" style="font-size: clamp(38px, 4.6vw, 72px)">Sobre mí</h2><p class="hand" style="font-size: clamp(21px, 1.9vw, 28px); line-height: 1.5">Llegué al código por la electrónica y la mecatrónica. Primero programé los GPS que van dentro de los vehículos y después las plataformas que los siguen. Hoy lidero un equipo y hago crecer mi propia empresa.</p></div>
+<img class="sit" src="/img/astro-sienta.webp" width="900" height="1125" alt="El astronauta sentado, trabajando con su portátil" style="display: block; width: 100%; max-width: 380px; margin: 0 auto" />
+</div>
+</section>
 
-    <SectionContainer id="contact">
-      <h2 class="text-[#0ea5e9] font-semibold text-3xl">
-        ¿Te ha gustado lo que has visto?
-      </h2>
-      <p class="text-gray-200 text-2xl mb-5">¡Pues trabajemos juntos! 🙂</p>
-
-      <nav class="text-white flex gap-4 pt-2 flex-wrap mt-3">
-        <SocialPill
-          href="https://www.linkedin.com/in/briannys-mendez-polanco-60061018b/"
-        >
-          <LinkedInIcon class="md:size-6 size-4" />
-          LikedIn
-        </SocialPill>
-        <SocialPill href="https://github.com/brianpolanco25">
-          <GitHubIcon class="md:size-6 size-4" />
-          GitHub
-        </SocialPill>
-        <SocialPill href="mailto:brianmpolanco@gmail.com">
-          <MailIcon class="md:size-6 size-4" />
-          brianmpolanco@gmail.com
-        </SocialPill>
-      </nav>
-    </SectionContainer>
-
-    <!-- <MobileMenu /> -->
-  </main>
-</Layout>
+<footer id="contacto" class="w dk"><div class="fly">
+<img class="float" src="/img/astro-vuela.webp" width="900" height="1125" alt="El astronauta flotando feliz en el espacio" style="display: block; width: 100%; max-width: 520px; margin: 0 auto" />
+<div style="display: flex; flex-direction: column; gap: 28px"><h2 class="big" style="font-size: clamp(26px, 3.7vw, 58px)">¿Despegamos?</h2>
+<div class="form"><label class="hand" for="idea" style="font-size: 22px; font-weight: 600">Tengo una idea:</label><textarea id="idea" placeholder="Una app para…"></textarea><a class="go" href={mail}>Escribir el correo</a></div>
+<p style="display: flex; flex-wrap: wrap; gap: 4px 28px">{links.map(([href, text]) => <a href={href} class="link">{text}</a>)}</p></div>
+</div></footer>
+</div>
+<script src="../scripts/portfolio.js"></script>
+</body>
+</html>
